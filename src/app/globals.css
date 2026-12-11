@@ -1,26 +1,320 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-canvas: #FAF8F5;
+  --bg-surface: #FFFFFF;
+  --bg-tint: #F3EFEA;
+  --border-stone: #E6E0D6;
+  --accent-terracotta: #D95D39;
+  --accent-terracotta-hover: #BF4B2A;
+  --accent-sage: #2E6F65;
+  --accent-sage-tint: #EBF3F1;
+  --text-espresso: #1C1917;
+  --text-taupe: #57534E;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-tint: var(--bg-tint);
+  --color-stone: var(--border-stone);
+  --color-terracotta: var(--accent-terracotta);
+  --color-terracotta-hover: var(--accent-terracotta-hover);
+  --color-sage: var(--accent-sage);
+  --color-sage-tint: var(--accent-sage-tint);
+  --color-espresso: var(--text-espresso);
+  --color-taupe: var(--text-taupe);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-espresso);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+/* Accessible focus ring */
+*:focus-visible {
+  outline: 2px solid var(--accent-terracotta);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Shared premium utilities */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.375rem 0.875rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.875rem;
+  background: var(--accent-terracotta);
+  padding: 0.875rem 1.35rem;
+  font-size: 0.925rem;
+  font-weight: 700;
+  color: #fff;
+  box-shadow: 0 10px 24px -14px rgba(217, 93, 57, 0.8);
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+.btn-primary:hover {
+  background: var(--accent-terracotta-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 16px 30px -14px rgba(217, 93, 57, 0.75);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.875rem;
+  border: 1px solid var(--border-stone);
+  background: rgba(255,255,255,0.8);
+  padding: 0.875rem 1.35rem;
+  font-size: 0.925rem;
+  font-weight: 700;
+  color: var(--text-espresso);
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+.btn-secondary:hover {
+  border-color: rgba(46, 111, 101, 0.35);
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.surface-card {
+  border: 1px solid var(--border-stone);
+  background: var(--bg-surface);
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 35px -28px rgba(28, 25, 23, 0.35);
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(46,111,101,0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(46,111,101,0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at center, black 35%, transparent 95%);
+}
+
+/* Lightweight animated medical network background */
+.medical-network-background {
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(190, 32, 58, 0.54), transparent 25%),
+    radial-gradient(circle at 12% 18%, rgba(244, 63, 94, 0.28), transparent 28%),
+    radial-gradient(circle at 88% 78%, rgba(159, 18, 57, 0.34), transparent 32%),
+    linear-gradient(120deg, #3c0714 0%, #6f1024 46%, #3f0817 100%);
+}
+
+.medical-network-svg {
+  opacity: 0.78;
+}
+
+.medical-network-orb {
+  position: absolute;
+  width: 22rem;
+  height: 22rem;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.2;
+  mix-blend-mode: screen;
+  animation: medical-orb-drift 18s ease-in-out infinite alternate;
+}
+
+.medical-network-orb-one {
+  top: -10rem;
+  left: 8%;
+  background: #fb7185;
+}
+
+.medical-network-orb-two {
+  right: 4%;
+  bottom: -12rem;
+  background: #be123c;
+  animation-delay: -6s;
+}
+
+.medical-network-orb-three {
+  top: 35%;
+  left: 44%;
+  width: 14rem;
+  height: 14rem;
+  background: #fda4af;
+  opacity: 0.12;
+  animation-delay: -11s;
+}
+
+.medical-network-lines {
+  animation: medical-lines-drift 26s linear infinite;
+  transform-origin: center;
+}
+
+.medical-core-halo {
+  transform-origin: center;
+  animation: medical-core-breathe 5s ease-in-out infinite;
+}
+
+.medical-core-orbit {
+  transform-origin: 600px 350px;
+  animation: medical-orbit-spin 22s linear infinite;
+}
+
+.medical-core-orbit-reverse {
+  animation-direction: reverse;
+  animation-duration: 17s;
+}
+
+.medical-cross {
+  transform-origin: 600px 350px;
+  animation: medical-cross-pulse 4.5s ease-in-out infinite;
+}
+
+.medical-network-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: medical-node-pulse 3.8s ease-in-out infinite;
+}
+
+.medical-network-node-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: medical-node-ring 3.8s ease-out infinite;
+}
+
+.medical-network-particle {
+  animation: medical-particle-float 7s ease-in-out infinite alternate;
+}
+
+@keyframes medical-orb-drift {
+  0% {
+    transform: translate3d(-2%, -3%, 0) scale(0.92);
+  }
+  100% {
+    transform: translate3d(5%, 7%, 0) scale(1.08);
+  }
+}
+
+@keyframes medical-lines-drift {
+  0% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: rotate(1.5deg) scale(1.015);
+    opacity: 0.9;
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.65;
+  }
+}
+
+@keyframes medical-core-breathe {
+  0%,
+  100% {
+    opacity: 0.58;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes medical-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes medical-cross-pulse {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.035);
+  }
+}
+
+@keyframes medical-node-pulse {
+  0%,
+  100% {
+    opacity: 0.62;
+    transform: scale(0.78);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes medical-node-ring {
+  0% {
+    opacity: 0.25;
+    transform: scale(0.75);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+@keyframes medical-particle-float {
+  0% {
+    opacity: 0.18;
+    transform: translate3d(0, 5px, 0);
+  }
+  100% {
+    opacity: 0.8;
+    transform: translate3d(9px, -12px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .medical-network-orb,
+  .medical-network-lines,
+  .medical-core-halo,
+  .medical-core-orbit,
+  .medical-cross,
+  .medical-network-node,
+  .medical-network-node-ring,
+  .medical-network-particle {
+    animation: none;
+  }
 }
